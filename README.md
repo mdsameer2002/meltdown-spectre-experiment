@@ -4,7 +4,7 @@
 
 **Summary:** I ran the Meltdown and Spectre proof-of-concept attacks inside an Ubuntu virtual machine (VirtualBox) on an x86-64 machine, booted with `mitigations=off` so the operating-system defences were disabled. The outcome follows the usual pattern: **Spectre is exposed, while Meltdown is stopped by the CPU itself.** The Spectre program ran, but the timing signal it relies on was too noisy inside a VM to reveal the secret. The Meltdown cross-privilege read returned only garbage.
 
-A formatted PDF version of this report is in [`report.pdf`](report.pdf) (LaTeX source: `report.tex`).
+A formatted PDF version of this report is in [`report.pdf`](report.pdf).
 
 ## 1. How the attacks work
 
