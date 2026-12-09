@@ -4,7 +4,7 @@
 
 **Summary:** I ran the Meltdown and Spectre proof-of-concept attacks inside an Ubuntu virtual machine (VirtualBox) on an x86-64 machine, booted with `mitigations=off` so the operating-system defences were disabled. The outcome follows the usual pattern: **Spectre is exposed, while Meltdown is stopped by the CPU itself.** The Spectre program ran, but the timing signal it relies on was too noisy inside a VM to reveal the secret. The Meltdown cross-privilege read returned only garbage.
 
-A formatted PDF version of this report is in [`report.pdf`](report.pdf).
+A formatted PDF version of this report is in [report.pdf](report.pdf).
 
 ## 1. How the attacks work
 
@@ -67,7 +67,7 @@ Summary line with `mitigations=off`:
 - **CVE-2017-5715 (Spectre v2): KO**
 - **CVE-2017-5754 (Meltdown): OK**
 
-Other KO entries: CVE-2018-3639, CVE-2023-23583, CVE-2024-36350, CVE-2024-45332. Inconclusive (??): CVE-2022-40982, CVE-2024-28956. All others were OK.
+Other KO entries: CVE-2018-3639, CVE-2023-23583, CVE-2024-45332. Inconclusive (??): CVE-2022-40982, CVE-2024-28956. All others were OK.
 
 ![spectre-meltdown-checker summary](checker.png)
 
