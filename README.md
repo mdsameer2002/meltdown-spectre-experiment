@@ -2,7 +2,7 @@
 
 **Name:** Mohammad Sameer · **Student ID:** 2447529
 
-**Summary:** I ran the Meltdown and Spectre proof-of-concept attacks inside an Ubuntu virtual machine (VirtualBox) on an x86-64 machine, booted with `mitigations=off` so the operating-system defences were disabled. The outcome follows the usual pattern: **Spectre is exposed, while Meltdown is stopped by the CPU itself.** The Spectre program ran, but the timing signal it relies on was too noisy inside a VM to reveal the secret. The Meltdown cross-privilege read returned only garbage.
+**Summary:** The Meltdown and Spectre experiments were attempted inside an Ubuntu virtual machine using VirtualBox. The checker reported Spectre as vulnerable and Meltdown as not vulnerable. Neither experiment successfully recovered the secret data. Hardware protections and virtualization-related timing noise are possible explanations, but the exact causes were not independently verified.
 
 A formatted PDF version of this report is in [report.pdf](report.pdf).
 
@@ -51,11 +51,11 @@ Meltdown crosses the user/kernel boundary and is closed in recent hardware, so i
 
 ### The main problem
 
-The Spectre attack depends on very precise cache timing. VirtualBox virtualises the timer and the cache behaviour, which adds noise, so nearly every probe looked like a cache hit and the real secret byte could not be separated from the noise. Getting a clean Spectre result would most likely need Ubuntu installed on bare metal (dual boot or a live USB) rather than in a VM.
+The Spectre experiment produced unclear results and failed to recover the secret data. Virtualization-related timing noise may have contributed to this outcome. However, the exact cause was not independently verified.
 
 ### Does it work at the end?
 
-Partly, and as the hardware predicts. The checker confirmed Spectre exposure and Meltdown protection. The Spectre program ran but could not recover the secret in the VM. The Meltdown read was blocked.
+Partially. Both programs executed, but neither successfully recovered the secret data. The checker reported Spectre as vulnerable and Meltdown as not vulnerable. Therefore, the experimental attempts were completed, but successful data recovery was not demonstrated.
 
 ## 3. Results
 
@@ -83,7 +83,7 @@ Other KO entries: CVE-2018-3639, CVE-2023-23583, CVE-2024-45332. Inconclusive (?
 
 ![physical_reader output: garbage](meltdown-blocked.png)
 
-**In short:** with OS mitigations off, Spectre is reported vulnerable and its PoC runs but is defeated by VM timing noise, while the Meltdown read of protected memory is blocked by the CPU.
+**In short:** **In short:** The checker reported Spectre as vulnerable and Meltdown as not vulnerable. Neither experiment successfully recovered the secret data. The precise reasons for these outcomes were not independently verified.
 
 ## 4. How the attacks can be fixed
 
